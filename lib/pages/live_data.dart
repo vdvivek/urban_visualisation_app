@@ -64,7 +64,7 @@ class _LivePageState extends State<LivePage> {
       legend: const Legend(isVisible: true),
       series: <CartesianSeries>[
         for (var i = 0; i < deviceCount; i++)
-          SplineSeries<_SensorData, DateTime>(
+          FastLineSeries<_SensorData, DateTime>(
             dataSource: data[i],
             legendItemText: "Device: ${_devices[i]}",
             xValueMapper: (_SensorData datum, _) => datum.timestamp,
