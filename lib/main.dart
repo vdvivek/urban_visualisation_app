@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:workmanager/workmanager.dart';
 
 import 'package:visualization/pages/analysis.dart';
 import 'package:visualization/pages/home_page.dart';
@@ -36,7 +35,7 @@ class _AppState extends State<App> {
     return MaterialApp(
       title: 'Data Visualization',
       theme: ThemeData(
-        colorScheme: ColorScheme.fromSeed(seedColor: Colors.deepPurple),
+        colorScheme: ColorScheme.fromSeed(seedColor: Colors.deepOrange),
         useMaterial3: true,
       ),
       home: Scaffold(
@@ -48,7 +47,7 @@ class _AppState extends State<App> {
           ),
           centerTitle: true,
           backgroundColor: Colors.black,
-          foregroundColor: Theme.of(context).primaryColor,
+          foregroundColor: Colors.deepOrange,
         ),
         body: _screens[_selectedIndex],
         bottomNavigationBar: NavigationBarTheme(
@@ -56,11 +55,11 @@ class _AppState extends State<App> {
             labelTextStyle: WidgetStateProperty.resolveWith<TextStyle>(
               (Set<WidgetState> states) => states.contains(WidgetState.selected)
                   ? const TextStyle(color: Colors.deepOrange)
-                  : const TextStyle(color: Colors.black),
+                  : const TextStyle(color: Colors.white),
             ),
           ),
           child: NavigationBar(
-              backgroundColor: Theme.of(context).scaffoldBackgroundColor,
+              backgroundColor: Colors.black,
               indicatorColor: Colors.orangeAccent,
               selectedIndex: _selectedIndex,
               onDestinationSelected: navItemClicked,

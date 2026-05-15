@@ -38,10 +38,6 @@ class _LivePageState extends State<LivePage> {
       child: SingleChildScrollView(
         child: Column(
           children: [
-            const Text(
-              "Live Data",
-              style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
-            ),
             splineWidget("Pressure", _pressureData),
             splineWidget("Temperature", _tempData),
           ],
@@ -56,9 +52,8 @@ class _LivePageState extends State<LivePage> {
         text: "$dataType over Time",
         alignment: ChartAlignment.center,
       ),
-      primaryXAxis: DateTimeAxis(
-        title: const AxisTitle(text: "TimeStamp"),
-        maximum: DateTime.now(),
+      primaryXAxis: const DateTimeAxis(
+        title: AxisTitle(text: "TimeStamp"),
       ),
       primaryYAxis: getXAxis(dataType),
       legend: const Legend(isVisible: true),
@@ -75,16 +70,11 @@ class _LivePageState extends State<LivePage> {
   }
 
   NumericAxis getXAxis(String dataType) {
-    double? min, max;
     String format;
 
     if (dataType == "Temperature") {
-      min = -1;
-      max = 16;
       format = "{value}°C";
     } else if (dataType == "Pressure") {
-      min = 990;
-      max = 1020;
       format = "{value}hPa";
     } else {
       throw UnimplementedError("$dataType unkown");
@@ -92,8 +82,6 @@ class _LivePageState extends State<LivePage> {
 
     return NumericAxis(
       title: AxisTitle(text: dataType),
-      minimum: min,
-      maximum: max,
       labelFormat: format,
     );
   }
